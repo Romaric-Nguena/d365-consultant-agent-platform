@@ -32,9 +32,15 @@ jobs:
       # The repository runsettings exclude RequiresDataverse and RequiresAdo.
       # Never add live-service credentials to this workflow.
       - run: dotnet test --no-build -c Release --logger trx --results-directory TestResults
+        env:
+          GIT_AUTHOR_NAME: D365 Consultant Agent CI
+          GIT_AUTHOR_EMAIL: ci@d365agent.example
+          GIT_COMMITTER_NAME: D365 Consultant Agent CI
+          GIT_COMMITTER_EMAIL: ci@d365agent.example
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: test-results
           path: TestResults/**/*.trx
           if-no-files-found: ignore
+
