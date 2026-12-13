@@ -6,6 +6,8 @@ Use a disposable Dataverse development environment and local development infrast
 
 Install the .NET **8 SDK**, Git, Docker with Linux containers, and Node.js 20/npm for the console. `global.json` selects .NET 8; a newer major SDK alone does not satisfy it. Install the Power Platform CLI for export/unpack workflows. Building generated plugins requires their target framework's reference assemblies.
 
+Configure your Git author name and email before running Git-backed tools or tests. They create real commits in disposable repositories and need the same identity configuration as any other Git workflow. The CI supplies a synthetic author/committer identity through environment variables scoped to its test step.
+
 ```powershell
 dotnet --version
 docker info
@@ -93,3 +95,4 @@ Inspect the environment identity, publisher selection, and target components bef
 - **Missing schema/profile:** complete local onboarding through AdminApi before using tenant-scoped tools.
 - **MCP stdio protocol errors:** ensure the launched process does not write banners, tokens, or logs to stdout.
 - **Authentication/client compatibility:** Entra integration varies between MCP clients. Configure your own application, authority, resource, and environment access; sample URLs do not point to a service.
+
