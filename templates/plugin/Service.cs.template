@@ -1,0 +1,29 @@
+﻿using Microsoft.Xrm.Sdk;
+
+namespace {{NAMESPACE}}.Services.{{TABLE}}
+{
+    /// <summary>
+    /// {{DESCRIPTION}}
+    ///
+    /// <para>Called by {{STEP}}. Depends only on the PluginContext, so it is tested with a faked
+    /// IOrganizationService, without ever deploying.</para>
+    ///
+    /// <para>REMINDER (Learn, checked on 14/07/2026): neither ExecuteMultiple nor ExecuteTransaction
+    /// inside a plugin — batched requests are forbidden there.</para>
+    /// </summary>
+    public class {{HANDLER}}
+    {
+        private readonly PluginContext _context;
+
+        public {{HANDLER}}(PluginContext context)
+        {
+            _context = context;
+        }
+
+        public void Execute()
+        {
+            // TODO: the ticket's business rule.
+            _context.Tracing.Trace("{{HANDLER}}: no rule implemented yet.");
+        }
+    }
+}

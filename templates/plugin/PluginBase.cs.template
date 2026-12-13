@@ -1,0 +1,73 @@
+﻿using System;
+using Microsoft.Xrm.Sdk;
+
+namespace {{NAMESPACE}}
+{
+    /// <summary>
+    /// Common base for plugins: resolves the context and the services once, bounds errors and
+    /// imposes the execution signature. Without it, the resolution boilerplate is copied into every
+    /// plugin (found while reviewing the conventions, 14/07/2026).
+    /// </summary>
+    public abstract class PluginBase : IPlugin
+    {
+        public void Execute(IServiceProvider serviceProvider)
+        {
+            if (serviceProvider == null)
+            {
+                throw new InvalidPluginExecutionException("serviceProvider is null.");
+            }
+
+            var context = (IPluginExecutionContext)serviceProvider.GetService(typeof(IPluginExecutionContext));
+            var tracing = (ITracingService)serviceProvider.GetService(typeof(ITracingService));
+            var factory = (IOrganizationServiceFactory)serviceProvider.GetService(typeof(IOrganizationServiceFactory));
+            var service = factory.CreateOrganizationService(context.UserId);
+
+            try
+            {
+                ExecutePlugin(new PluginContext(context, service, factory, tracing));
+            }
+            catch (InvalidPluginExecutionException)
+            {
+                throw;
+            }
+            catch (Exception ex)
+            {
+                tracing.Trace("{0} : {1}", GetType().Name, ex.ToString());
+                throw new InvalidPluginExecutionException(GetType().Name + " failed: " + ex.Message, ex);
+            }
+        }
+
+        /// <summary>The plugin's business logic. Any exception becomes a platform error.</summary>
+        protected abstract void ExecutePlugin(PluginContext context);
+    }
+
+    /// <summary>Resolved services, handed to the plugins and to the Services layer (testable).</summary>
+    public sealed class PluginContext
+    {
+        public PluginContext(
+            IPluginExecutionContext execution,
+            IOrganizationService service,
+            IOrganizationServiceFactory factory,
+            ITracingService tracing)
+        {
+            Execution = execution;
+            Service = service;
+            Factory = factory;
+            Tracing = tracing;
+        }
+
+        public IPluginExecutionContext Execution { get; }
+
+        public IOrganizationService Service { get; }
+
+        public IOrganizationServiceFactory Factory { get; }
+
+        public ITracingService Tracing { get; }
+
+        /// <summary>The operation's target, or null when the message carries none.</summary>
+        public Entity Target =>
+            Execution.InputParameters.Contains("Target") && Execution.InputParameters["Target"] is Entity target
+                ? target
+                : null;
+    }
+}

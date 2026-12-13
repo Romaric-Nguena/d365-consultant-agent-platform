@@ -1,0 +1,25 @@
+<!-- Dataverse plug-in project — SDK-style format, required for plugin packages (Learn: "Build and
+     package plug-in code", checked on 14/07/2026). NEVER go back to an old-style csproj plus
+     packages.config, and NEVER merge dependencies with ILMerge: the plugin package (dependent
+     assemblies) is the supported mechanism. -->
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net462</TargetFramework>
+    <AssemblyName>{{ASSEMBLY}}</AssemblyName>
+    <RootNamespace>{{NAMESPACE}}</RootNamespace>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <!-- Strong name MANDATORY: Dataverse refuses an unsigned plug-in assembly on the classic
+         registration path ("Public assembly must have public key token", seen on a real
+         environment on 19/07/2026). The key is generated at scaffolding time. -->
+    <SignAssembly>true</SignAssembly>
+    <AssemblyOriginatorKeyFile>{{ASSEMBLY}}.snk</AssemblyOriginatorKeyFile>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.CrmSdk.CoreAssemblies" Version="9.0.2.51" />
+  </ItemGroup>
+
+</Project>

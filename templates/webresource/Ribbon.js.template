@@ -1,0 +1,36 @@
+// {{DESCRIPTION}}
+// Functions called by the RibbonDiffXml of {{TABLE}}: the button's action, and its display rule.
+//
+// DO NOT DO THIS HERE: hide a button by touching the DOM (window.top, querySelector,
+// MutationObserver). Unsupported by Microsoft, and it breaks at the first platform update without
+// a usable error. Visibility is driven by the RibbonDiffXml or by modern commanding.
+"undefined" === typeof {{NAMESPACE}} && ({{NAMESPACE}} = { __namespace: true });
+
+{{NAMESPACE}}.{{OBJECT}}Ribbon = {
+
+    // The context arrives sometimes as the primary control, sometimes as the execution context,
+    // depending on where the button is triggered from. Normalise it once, here.
+    formContextOf: function (primaryControl) {
+        if (primaryControl && typeof primaryControl.getFormContext === "function") {
+            return primaryControl.getFormContext();
+        }
+
+        return primaryControl;
+    },
+
+    // Display rule: returns a boolean, and must stay fast — it is evaluated on every ribbon
+    // refresh.
+    isVisible: function (primaryControl) {
+        var formContext = {{NAMESPACE}}.{{OBJECT}}Ribbon.formContextOf(primaryControl);
+
+        // TODO: the button's display condition.
+        return true;
+    },
+
+    // The button's action.
+    onClick: function (primaryControl) {
+        var formContext = {{NAMESPACE}}.{{OBJECT}}Ribbon.formContextOf(primaryControl);
+
+        // TODO: what the button does.
+    }
+};

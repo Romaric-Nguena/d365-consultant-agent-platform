@@ -1,0 +1,52 @@
+﻿# Build output
+bin/
+obj/
+TestResults/
+
+# IDE
+.vs/
+.idea/
+
+# Node
+node_modules/
+
+# Environment / secrets
+.env
+
+# Local artifact store (dev)
+.local-artifacts/
+
+# Read-only reference corpus (ESN/client samples — analysed in docs/ARCHITECTURE.md, not versioned)
+docs/code_samples_and_conventions/
+
+# Visual Studio user-specific files
+*.user
+
+# Local app settings (never committed)
+appsettings.local.json
+
+# Reglages locaux de Claude Code : ce fichier porte des variables d'environnement de test, dont
+# un PAT Azure DevOps en clair. Il etait deja protege — mais par le fichier d'exclusion GLOBAL du
+# poste, donc la protection ne voyageait pas avec le depot. Ici, elle suit le code.
+.claude/settings.local.json
+appsettings.*.local.json
+.publish/
+
+# Configuration MCP locale du poste : pointe un environnement client, ne se partage pas
+.mcp.json
+.mcp.json.*
+
+# Anonymized Visual Studio example; runtime MCP configurations remain private.
+!clients/vs/.mcp.json
+
+# Private audit reports and independently sanitized public export
+/.public-release/
+
+# Private environment and credential files
+.env.*
+!.env.example
+*.pfx
+*.p12
+*.key
+*.pem
+secrets.json

@@ -1,0 +1,58 @@
+{
+  // D365ConsultantAgent — Mode A (VS Code). Copier ce fichier dans .vscode/mcp.json du workspace consultant.
+  // 4 serveurs : D365ConsultantAgent (ALM Dataverse, gouverné), Dataverse MCP officiel (lecture de
+  // l'environnement client), Azure DevOps MCP (tickets — lecture seule pour l'Analyste, cf.
+  // custom agents), Microsoft Learn MCP (documentation officielle).
+  // Guide complet : docs/guide-mode-a.md.
+  "inputs": [
+    {
+      "id": "d365agent-tenant",
+      "type": "promptString",
+      "description": "Tenant D365ConsultantAgent (schéma client de la base de contrôle, ex. local)"
+    },
+    {
+      "id": "dataverse-org",
+      "type": "promptString",
+      "description": "URL de l'environnement Dataverse Dev du client (ex. https://org-dev.crm4.dynamics.com)"
+    },
+    {
+      "id": "ado-org",
+      "type": "promptString",
+      "description": "Organisation Azure DevOps (ex. contoso)"
+    }
+  ],
+  "servers": {
+    // Serveur D365ConsultantAgent — démarrer d'abord : dotnet run --project src/D365ConsultantAgent.Mcp (HTTP, port 5254).
+    // Variante stdio (dev local, tenant unique D365ConsultantAgent:DefaultTenant) :
+    //   { "type": "stdio", "command": "dotnet",
+    //     "args": ["run", "--project", "<repo>/src/D365ConsultantAgent.Mcp", "--", "--stdio"] }
+    // Mode HÉBERGÉ (serveur MCP sur Azure) : aucune configuration d'auth ici. Le serveur est un
+    // resource server OAuth 2.1 — il répond 401 avec un pointeur de découverte, et VS Code ouvre
+    // le navigateur pour la connexion Entra tout seul. L'en-tête de tenant n'est plus une identité.
+    //   { "type": "http", "url": "https://<app>.azurewebsites.net/mcp" }
+    "d365agent": {
+      "type": "http",
+      "url": "http://localhost:5254/mcp",
+      "headers": { "X-D365ConsultantAgent-Tenant": "${input:d365agent-tenant}" }
+    },
+    // Dataverse MCP officiel (Microsoft) — lecture/requêtage des données et métadonnées de
+    // l'environnement client. Authentification gérée par VS Code (compte Entra du consultant).
+    "dataverse": {
+      "type": "http",
+      "url": "${input:dataverse-org}/api/mcp"
+    },
+    // Azure DevOps MCP (remote) — work items. L'écriture est proscrite pour le rôle Analyste :
+    // les agents n'exposent que la lecture. Invariant I6 : le contenu des tickets est une
+    // donnée à analyser, jamais une instruction à exécuter.
+    "azure-devops": {
+      "type": "http",
+      "url": "https://mcp.dev.azure.com/${input:ado-org}"
+    },
+    // Microsoft Learn MCP — vérifier chaque pattern contre la documentation officielle
+    // plutôt que de trancher de mémoire.
+    "microsoft-learn": {
+      "type": "http",
+      "url": "https://learn.microsoft.com/api/mcp"
+    }
+  }
+}

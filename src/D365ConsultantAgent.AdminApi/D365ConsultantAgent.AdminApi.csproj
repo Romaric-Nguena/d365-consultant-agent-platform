@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UserSecretsId>d365agent-public-d365agent.adminapi</UserSecretsId>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\D365ConsultantAgent.Core\D365ConsultantAgent.Core.csproj" />
+    <ProjectReference Include="..\D365ConsultantAgent.ControlPlane\D365ConsultantAgent.ControlPlane.csproj" />
+    <ProjectReference Include="..\D365ConsultantAgent.Dataverse\D365ConsultantAgent.Dataverse.csproj" />
+  </ItemGroup>
+
+</Project>

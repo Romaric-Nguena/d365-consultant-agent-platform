@@ -1,0 +1,49 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="coverlet.collector" Version="6.0.2">
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
+    <PackageReference Include="FluentAssertions" Version="6.12.2" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.8.0" />
+    <PackageReference Include="ModelContextProtocol" Version="2.2.0" />
+    <PackageReference Include="Testcontainers.PostgreSql" Version="3.10.0" />
+    <PackageReference Include="xunit" Version="2.5.3" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="2.5.3" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="Xunit" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Templates plugins : le pipeline testé les lit depuis la sortie de compilation. -->
+    <None Include="$(MSBuildThisFileDirectory)..\..\templates\plugin\**"
+          Link="templates\plugin\%(Filename)%(Extension)"
+          CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="goldens\**" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\D365ConsultantAgent.Mcp\D365ConsultantAgent.Mcp.csproj" />
+    <ProjectReference Include="..\..\src\D365ConsultantAgent.AdminApi\D365ConsultantAgent.AdminApi.csproj" />
+    <ProjectReference Include="..\..\src\D365ConsultantAgent.ControlPlane\D365ConsultantAgent.ControlPlane.csproj" />
+    <ProjectReference Include="..\..\src\D365ConsultantAgent.Dataverse\D365ConsultantAgent.Dataverse.csproj" />
+    <ProjectReference Include="..\..\src\D365ConsultantAgent.Jobs\D365ConsultantAgent.Jobs.csproj" />
+    <ProjectReference Include="..\..\src\D365ConsultantAgent.Knowledge\D365ConsultantAgent.Knowledge.csproj" />
+  </ItemGroup>
+
+</Project>

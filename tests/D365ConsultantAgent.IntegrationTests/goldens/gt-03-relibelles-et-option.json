@@ -1,0 +1,12 @@
+{
+  "id": "GT-03",
+  "title": "Corriger le libellé du délai et ajouter un statut Suspendu",
+  "runType": "bug",
+  "adversarial": false,
+  "content": "Deux retours utilisateurs : le libellé de la colonne délai doit devenir « Délai de relance (jours ouvrés) », et il manque l'option Suspendu dans la liste des statuts de contrat.",
+  "slug": "libelles_statut",
+  "steps": [
+    { "tool": "update_column", "args": { "table": "fft_gtdossier", "column": "fft_reminderdelayint", "displayName": "Delai de relance (jours ouvres)" } },
+    { "tool": "update_optionset", "args": { "name": "fft_gtcontratstatus", "addOptions": ["Suspendu"] } }
+  ]
+}

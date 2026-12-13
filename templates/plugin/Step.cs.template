@@ -1,0 +1,21 @@
+﻿using {{NAMESPACE}}.Services.{{TABLE}};
+
+namespace {{NAMESPACE}}.{{TABLE}}
+{
+    /// <summary>
+    /// {{MESSAGE}} on {{TABLE}}, {{STAGE}}.
+    ///
+    /// <para>Every line of ExecutePlugin is one goal of the ticket, in execution order. When a new
+    /// ticket adds a behaviour, add a line here — not another registered plugin step.</para>
+    ///
+    /// <para>The business rule lives in Services/, where it is tested without a platform. Here, we
+    /// only call it.</para>
+    /// </summary>
+    public class {{STEP}} : PluginBase
+    {
+        protected override void ExecutePlugin(PluginContext context)
+        {
+            new {{HANDLER}}(context).Execute();
+        }
+    }
+}

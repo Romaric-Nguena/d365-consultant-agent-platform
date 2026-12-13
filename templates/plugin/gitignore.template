@@ -1,0 +1,24 @@
+# .NET build output — never versioned.
+#
+# Without this file, `git add` drags bin/ and obj/ into every commit. Found on 03/08/2026 in a
+# client's repository: 130 of the 137 tracked files were build artifacts, and the clone FAILED on
+# Windows — the test engine's localised satellite assemblies blow past the path length limit. A
+# consultant literally could not retrieve the code.
+bin/
+obj/
+
+# Test and coverage results.
+TestResults/
+*.trx
+*.coverage
+*.coveragexml
+
+# IDE and workstation files.
+.vs/
+*.user
+*.suo
+
+# The strong name key (.snk) is NOT ignored, and that is deliberate: Dataverse refuses an unsigned
+# plug-in assembly, and regenerating the key would change the public key token — hence the
+# assembly's identity as the platform sees it, which would treat it as a different one. It is
+# versioned with the project so that every build produces the same identity.

@@ -1,0 +1,38 @@
+name: d365agent-dev
+
+# Infrastructure locale de développement — AUCUN secret réel ici :
+# les identifiants ci-dessous ne valent que pour les conteneurs locaux (localhost).
+# Les vrais secrets (Dataverse, ADO...) passent par user-secrets / variables d'env (voir README.md).
+
+services:
+  postgres:
+    image: postgres:16
+    container_name: d365agent-postgres
+    environment:
+      POSTGRES_USER: d365agent
+      POSTGRES_PASSWORD: d365agent_local_dev
+      POSTGRES_DB: d365agent
+    ports:
+      - "5432:5432"
+    volumes:
+      - d365agent-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U d365agent -d d365agent"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  azurite:
+    image: mcr.microsoft.com/azure-storage/azurite:latest
+    container_name: d365agent-azurite
+    command: azurite --blobHost 0.0.0.0 --queueHost 0.0.0.0 --tableHost 0.0.0.0 --location /data --silent
+    ports:
+      - "10000:10000" # Blob
+      - "10001:10001" # Queue
+      - "10002:10002" # Table
+    volumes:
+      - d365agent-azurite:/data
+
+volumes:
+  d365agent-pgdata:
+  d365agent-azurite:

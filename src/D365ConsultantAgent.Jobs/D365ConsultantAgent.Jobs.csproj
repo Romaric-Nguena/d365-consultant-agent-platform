@@ -1,0 +1,44 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\D365ConsultantAgent.Core\D365ConsultantAgent.Core.csproj" />
+    <ProjectReference Include="..\D365ConsultantAgent.Dataverse\D365ConsultantAgent.Dataverse.csproj" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Templates plugins livrés avec le job (F-502) : le pipeline les lit à l'exécution. -->
+    <None Include="$(MSBuildThisFileDirectory)..\..\templates\plugin\**"
+          Link="templates\plugin\%(Filename)%(Extension)"
+          CopyToOutputDirectory="PreserveNewest" />
+    <!-- Modèles de web resources : même règle, jeu distinct. Un script de formulaire et une classe
+         de plugin n'ont rien en commun ; les mélanger ferait choisir le mauvais par inadvertance. -->
+    <None Include="$(MSBuildThisFileDirectory)..\..\templates\webresource\**"
+          Link="templates\webresource\%(Filename)%(Extension)"
+          CopyToOutputDirectory="PreserveNewest" />
+    <!-- Instructions d'agent livrées AVEC le runner : le poste du consultant les dépose dans sa
+         copie de travail, exclues localement. Une seule source de vérité — celle-ci — au lieu d'une
+         copie divergente dans le dépôt de chaque client. -->
+    <None Include="$(MSBuildThisFileDirectory)..\..\.github\copilot-instructions.md"
+          Link="templates\agent\copilot-instructions.md"
+          CopyToOutputDirectory="PreserveNewest" />
+    <None Include="$(MSBuildThisFileDirectory)..\..\.github\prompts\**"
+          Link="templates\agent\prompts\%(Filename)%(Extension)"
+          CopyToOutputDirectory="PreserveNewest" />
+    <None Include="$(MSBuildThisFileDirectory)..\..\.github\agents\**"
+          Link="templates\agent\agents\%(Filename)%(Extension)"
+          CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="D365ConsultantAgent.UnitTests" />
+  </ItemGroup>
+
+</Project>

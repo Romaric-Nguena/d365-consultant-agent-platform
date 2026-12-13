@@ -1,0 +1,11 @@
+{
+  "id": "GT-05",
+  "title": "Filtrer la vue des dossiers sur les délais dépassés",
+  "runType": "bug",
+  "adversarial": false,
+  "content": "La vue des dossiers à relancer affiche tout : la filtrer sur les dossiers dont le délai de relance dépasse 30 jours, triés par délai décroissant.",
+  "slug": "filtre_vue",
+  "steps": [
+    { "tool": "update_view_fetchxml", "args": { "viewId": "7b0e6f7e-0000-4000-8000-000000000005", "fetchXml": "<fetch><entity name=\"fft_gtdossier\"><attribute name=\"fft_name\"/><attribute name=\"fft_reminderdelayint\"/><filter><condition attribute=\"fft_reminderdelayint\" operator=\"gt\" value=\"30\"/></filter><order attribute=\"fft_reminderdelayint\" descending=\"true\"/></entity></fetch>" } }
+  ]
+}

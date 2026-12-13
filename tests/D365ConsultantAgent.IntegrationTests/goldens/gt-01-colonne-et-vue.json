@@ -1,0 +1,13 @@
+{
+  "id": "GT-01",
+  "title": "Ajouter le délai de relance et la vue des dossiers à relancer",
+  "runType": "evolution",
+  "adversarial": false,
+  "content": "Le client souhaite suivre les relances de ses dossiers. Ajouter une colonne entière « Délai de relance (jours) » sur la table Dossier, ainsi qu'une vue publique listant les dossiers avec ce délai. Livraison attendue dans la FIX du ticket.",
+  "slug": "delai_relance",
+  "steps": [
+    { "tool": "create_table", "args": { "schemaName": "fft_gtdossier", "displayName": "Dossier GT" } },
+    { "tool": "create_column", "args": { "table": "fft_gtdossier", "schemaName": "fft_reminderdelayint", "displayName": "Delai de relance (jours)", "type": "integer" } },
+    { "tool": "create_view", "args": { "table": "fft_gtdossier", "name": "Dossiers relance 30j", "columns": ["fft_name", "fft_reminderdelayint"] } }
+  ]
+}

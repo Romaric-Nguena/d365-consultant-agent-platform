@@ -1,0 +1,12 @@
+{
+  "id": "GT-06",
+  "title": "Embarquer la colonne existante du téléphone dans la FIX",
+  "runType": "evolution",
+  "adversarial": false,
+  "content": "La colonne téléphone secondaire existe en dev hors solution : l'ajouter à la FIX du ticket (elle seule, pas la table entière) et vérifier que la solution reste exportable.",
+  "slug": "ajout_colonne",
+  "steps": [
+    { "tool": "add_component_segmented", "args": { "componentType": "column", "componentId": "3f8a2c10-6a55-4e39-9be2-1f30c86ab001" } },
+    { "tool": "check_missing_dependencies", "args": {} }
+  ]
+}

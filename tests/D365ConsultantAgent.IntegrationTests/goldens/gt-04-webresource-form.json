@@ -1,0 +1,12 @@
+{
+  "id": "GT-04",
+  "title": "Script de mise en forme du formulaire Dossier",
+  "runType": "evolution",
+  "adversarial": false,
+  "content": "Ajouter un script JavaScript au formulaire Dossier : au chargement, préremplir le nom du dossier à partir du contexte. Utiliser les API clientes supportées.",
+  "slug": "script_dossier",
+  "steps": [
+    { "tool": "upsert_webresource", "args": { "name": "fft_gtdossierform.js", "javascript": "function onLoad(executionContext) { var formContext = executionContext.getFormContext(); formContext.getAttribute('fft_name').setValue('GT'); }" } },
+    { "tool": "publish_webresource", "args": { "name": "fft_gtdossierform.js" } }
+  ]
+}

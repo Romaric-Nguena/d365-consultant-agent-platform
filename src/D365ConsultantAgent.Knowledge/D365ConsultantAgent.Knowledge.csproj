@@ -1,0 +1,15 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\D365ConsultantAgent.Core\D365ConsultantAgent.Core.csproj" />
+    <ProjectReference Include="..\D365ConsultantAgent.ControlPlane\D365ConsultantAgent.ControlPlane.csproj" />
+    <ProjectReference Include="..\D365ConsultantAgent.Jobs\D365ConsultantAgent.Jobs.csproj" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+</Project>

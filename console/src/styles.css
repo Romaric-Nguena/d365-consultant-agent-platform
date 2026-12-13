@@ -1,0 +1,485 @@
+/* D365ConsultantAgent — système de design (O11 : identité bleu/blanc, statuts sémantiques distincts, WCAG AA).
+   Tokens en clair ET sombre. Les statuts (ok/warn/danger) ne sont JAMAIS du bleu. */
+
+:root {
+  --blue-900: #0b2a5b;
+  --blue-700: #164a99;
+  --blue-600: #1f5fbf;   /* accent primaire */
+  --blue-500: #2f6fd0;
+  --blue-200: #bcd4f7;
+  --blue-100: #e6eefb;   /* teinte de surface */
+  --blue-050: #f2f7fd;
+
+  --bg: #eef2f8;
+  --surface: #ffffff;
+  --surface-2: #f6f9fd;
+  --ink: #152232;
+  --muted: #5b6a7d;
+  --line: #d9e1ec;
+  /* `--line-strong` borde les CHAMPS. A #c1cddd il tombait a 1,5:1 sur blanc — sous les 3:1
+     qu'exige la limite d'un composant (WCAG 1.4.11) : la zone saisissable n'avait donc pas de
+     contour perceptible, et le fond tinte des sections de formulaire a rendu le probleme
+     flagrant. Assombri jusqu'a passer le seuil sur les TROIS fonds possibles : surface,
+     surface-2 (sections) et fond de page. */
+  --line-strong: #7688a3;
+
+  /* Statuts sémantiques — réservés, distincts du bleu (O11).
+     Les teintes claires de `ok` et `warn` ont été assombries : sur leur propre fond teinté elles
+     tombaient à 3,84:1 et 4,17:1, sous le seuil AA de 4,5 exigé par le texte 11 px des badges.
+     Le défaut ne se voyait pas tant que ces couleurs n'habillaient que de petites pastilles. */
+  --ok: #0b6d42;      --ok-bg: #e2f4ea;
+  --warn: #835206;    --warn-bg: #f8efdc;
+  --danger: #b3261e;  --danger-bg: #fbe6e4;
+
+  /* Barre latérale : tokens PROPRES, jamais l'échelle de bleus.
+     Celle-ci s'inverse en thème sombre (--blue-900 y devient la teinte la plus CLAIRE, faite pour du
+     texte) ; l'utiliser comme fond donnait un menu clair sous un texte clair, donc illisible. Un fond
+     de navigation et sa couleur de texte se décident par thème, ils ne se dérivent pas d'une échelle. */
+  --nav-top: #0b2a5b;
+  --nav-bottom: #164a99;
+  --nav-ink: #d6e3f8;
+  --nav-ink-strong: #ffffff;
+  --nav-muted: #b3c8e8;
+  --nav-mark-bg: #ffffff;
+  --nav-mark-ink: #164a99;
+
+  --shadow-sm: 0 1px 2px rgba(15, 32, 60, .06);
+  --shadow: 0 1px 2px rgba(15, 32, 60, .06), 0 8px 24px rgba(15, 32, 60, .07);
+  --radius: 12px;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --mono: ui-monospace, "Cascadia Code", "SF Mono", Menlo, Consolas, monospace;
+
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --blue-900: #cfe0fa; --blue-700: #7fb0f2; --blue-600: #5c97ec; --blue-500: #4d86dd;
+    --blue-200: #29405f; --blue-100: #16233a; --blue-050: #121c2c;
+    --bg: #0a0f18; --surface: #111a27; --surface-2: #0d1622;
+    --ink: #e7eefa; --muted: #93a2b6; --line: #243244; --line-strong: #334458;
+    --ok: #3fc487; --ok-bg: #12281f; --warn: #e0a944; --warn-bg: #2a2114;
+    --danger: #f0857c; --danger-bg: #2b1512;
+    --nav-top: #101c2e; --nav-bottom: #0c1524; --nav-ink: #c3d4ec;
+    --nav-ink-strong: #ffffff; --nav-muted: #7e93b0;
+    --nav-mark-bg: #2f6fd0; --nav-mark-ink: #ffffff;
+    --shadow-sm: 0 1px 2px rgba(0,0,0,.4);
+    --shadow: 0 1px 2px rgba(0,0,0,.4), 0 10px 30px rgba(0,0,0,.35);
+  }
+}
+:root[data-theme="dark"] {
+  --blue-900: #cfe0fa; --blue-700: #7fb0f2; --blue-600: #5c97ec; --blue-500: #4d86dd;
+  --blue-200: #29405f; --blue-100: #16233a; --blue-050: #121c2c;
+  --bg: #0a0f18; --surface: #111a27; --surface-2: #0d1622;
+  --ink: #e7eefa; --muted: #93a2b6; --line: #243244; --line-strong: #334458;
+  --ok: #3fc487; --ok-bg: #12281f; --warn: #e0a944; --warn-bg: #2a2114;
+  --danger: #f0857c; --danger-bg: #2b1512;
+  --nav-top: #101c2e; --nav-bottom: #0c1524; --nav-ink: #c3d4ec;
+  --nav-ink-strong: #ffffff; --nav-muted: #7e93b0;
+  --nav-mark-bg: #2f6fd0; --nav-mark-ink: #ffffff;
+  --shadow-sm: 0 1px 2px rgba(0,0,0,.4);
+  --shadow: 0 1px 2px rgba(0,0,0,.4), 0 10px 30px rgba(0,0,0,.35);
+}
+:root[data-theme="light"] {
+  --blue-900: #0b2a5b; --blue-700: #164a99; --blue-600: #1f5fbf; --blue-500: #2f6fd0;
+  --blue-200: #bcd4f7; --blue-100: #e6eefb; --blue-050: #f2f7fd;
+  --bg: #eef2f8; --surface: #ffffff; --surface-2: #f6f9fd;
+  --ink: #152232; --muted: #5b6a7d; --line: #d9e1ec; --line-strong: #7688a3;
+  --ok: #0b6d42; --ok-bg: #e2f4ea; --warn: #835206; --warn-bg: #f8efdc;
+  --danger: #b3261e; --danger-bg: #fbe6e4;
+  --nav-top: #0b2a5b; --nav-bottom: #164a99; --nav-ink: #d6e3f8;
+  /* #9cb6e0 tombait à 4,12:1 sur le bas du dégradé — sous le seuil AA de 4,5 pour du petit texte. */
+  --nav-ink-strong: #ffffff; --nav-muted: #b3c8e8;
+  --nav-mark-bg: #ffffff; --nav-mark-ink: #164a99;
+  --shadow-sm: 0 1px 2px rgba(15,32,60,.06);
+  --shadow: 0 1px 2px rgba(15,32,60,.06), 0 8px 24px rgba(15,32,60,.07);
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans);
+  line-height: 1.5; -webkit-font-smoothing: antialiased;
+}
+
+/* --- Shell : sidebar + header + main ------------------------------------------------ */
+.shell { display: grid; grid-template-columns: 240px 1fr; min-height: 100vh; }
+
+/* Bouton d'ouverture du tiroir : masque sur grand ecran, ou la barre laterale est permanente. */
+.nav-toggle {
+  display: none; border: 1px solid var(--line); background: var(--surface-2); color: var(--ink);
+  border-radius: 8px; width: 34px; height: 30px; cursor: pointer; font-size: 15px; line-height: 1;
+}
+.nav-overlay { display: none; }
+
+/* --- Tablette et telephone -----------------------------------------------------------
+   L'unique point de rupture d'origine se contentait de `display: none` sur la barre laterale :
+   la navigation DISPARAISSAIT sans rien pour la remplacer, ce qui rendait la console inutilisable
+   sur telephone plutot qu'imparfaite. Elle devient un tiroir. */
+@media (max-width: 1024px) {
+  .shell { grid-template-columns: 1fr; }
+
+  .sidebar {
+    position: fixed; top: 0; bottom: 0; left: 0; width: 264px; z-index: 40;
+    transform: translateX(-100%); transition: transform .2s ease; overflow-y: auto;
+  }
+  .sidebar.open { transform: none; box-shadow: var(--shadow); }
+
+  /* Le voile ferme le tiroir au clic exterieur — geste attendu sur mobile. */
+  .nav-overlay.open {
+    display: block; position: fixed; inset: 0; z-index: 39;
+    background: color-mix(in srgb, var(--ink) 45%, transparent);
+  }
+
+  .nav-toggle { display: inline-flex; align-items: center; justify-content: center; }
+  .topbar { padding: 12px 16px; }
+  main { padding: 16px; }
+}
+
+/* --- Telephone ------------------------------------------------------------------------ */
+@media (max-width: 640px) {
+  .topbar { padding: 10px 12px; gap: 8px; }
+  .topbar h1 { font-size: 15px; }
+  /* Le nom de l'organisation passe apres l'essentiel : sur 360 px, il pousserait les commandes
+     hors de l'ecran. */
+  .esn-pill { display: none; }
+  main { padding: 12px; gap: 12px; }
+  section.panel, .card { padding: 14px; border-radius: 10px; }
+  .kpis { grid-template-columns: 1fr 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) { .sidebar { transition: none; } }
+
+.sidebar {
+  background: linear-gradient(180deg, var(--nav-top), var(--nav-bottom));
+  color: var(--nav-ink); padding: 18px 14px; display: flex; flex-direction: column; gap: 4px;
+}
+.brand { display: flex; align-items: center; gap: 10px; padding: 6px 8px 16px; }
+.brand .mark {
+  width: 30px; height: 30px; border-radius: 8px; background: var(--nav-mark-bg); color: var(--nav-mark-ink);
+  display: grid; place-items: center; font-weight: 800; font-family: var(--mono); font-size: 14px;
+}
+.brand b { font-size: 15px; letter-spacing: -.01em; color: var(--nav-ink-strong); }
+.brand small { display: block; color: var(--nav-muted); font-size: 11px; font-weight: 400; }
+.nav-item {
+  display: flex; align-items: center; gap: 10px; padding: 9px 11px; border-radius: 9px;
+  color: var(--nav-ink); background: none; border: 0; width: 100%; text-align: left; cursor: pointer;
+  font-size: 13.5px; font-family: inherit;
+}
+.nav-item:hover { background: rgba(255, 255, 255, .09); color: var(--nav-ink-strong); }
+.nav-item.active { background: rgba(255, 255, 255, .16); color: var(--nav-ink-strong); font-weight: 600; }
+/* L'icone de l'onglet courant passe en pleine opacite : l'etat actif se lit alors sur DEUX signaux
+   (fond + icone) et pas seulement sur une nuance de fond, difficile a distinguer en plein jour. */
+.nav-item .icon { opacity: .78; flex: none; }
+.nav-item.active .icon, .nav-item:hover .icon { opacity: 1; }
+
+/* Les icones s'alignent sur la ligne de base du texte : sans cela elles flottent de 1 a 2 px,
+   ce qui se voit surtout dans les boutons. */
+.icon { display: block; flex: none; }
+.sidebar .spacer { flex: 1; }
+.sidebar .foot { color: var(--nav-muted); font-size: 11px; padding: 8px; font-family: var(--mono); }
+
+.topbar {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 14px 22px; background: var(--surface); border-bottom: 1px solid var(--line);
+  position: sticky; top: 0; z-index: 5;
+}
+.topbar h1 { font-size: 16px; margin: 0; font-weight: 700; letter-spacing: -.01em; }
+.topbar .ctx { display: flex; align-items: center; gap: 10px; }
+.esn-pill {
+  font-size: 12px; color: var(--blue-700); background: var(--blue-100); border-radius: 999px;
+  padding: 4px 11px; font-weight: 600;
+}
+.theme-toggle {
+  border: 1px solid var(--line); background: var(--surface-2); color: var(--muted);
+  border-radius: 8px; width: 32px; height: 32px; cursor: pointer;
+  display: grid; place-items: center;
+}
+.theme-toggle:hover { color: var(--ink); border-color: var(--line-strong); }
+/* --- Compte connecte ----------------------------------------------------------------- */
+.account { position: relative; }
+.avatar {
+  border: 1px solid var(--line); background: var(--blue-100); color: var(--blue-700);
+  border-radius: 999px; width: 32px; height: 32px; cursor: pointer;
+  font-size: 12px; font-weight: 700; letter-spacing: .02em;
+  display: grid; place-items: center;
+}
+.avatar:hover { background: var(--blue-200, var(--blue-100)); }
+.account-menu {
+  position: absolute; right: 0; top: calc(100% + 8px); z-index: 30;
+  min-width: 220px; max-width: min(280px, calc(100vw - 24px));
+  display: flex; flex-direction: column; gap: 3px;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
+  box-shadow: var(--shadow); padding: 12px 14px;
+}
+.account-menu strong { font-size: 13px; }
+.account-menu small { font-size: 11px; color: var(--muted); }
+/* L'adresse est la seule chaine qui puisse depasser : elle se coupe plutot que d'elargir le menu. */
+.account-menu .mono { overflow-wrap: anywhere; }
+.account-menu hr { border: 0; border-top: 1px solid var(--line); margin: 8px 0 4px; }
+.account-menu a {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 13px; font-weight: 600; color: var(--blue-700);
+  text-decoration: none; padding: 5px 0;
+}
+.account-menu a:hover { text-decoration: underline; }
+
+main { padding: 22px; display: grid; gap: 16px; max-width: 1160px; }
+/* Meme raison : sans cela, un panneau contenant une table large pousse toute la page. */
+main > * { min-width: 0; }
+
+/* --- Cartes / panneaux -------------------------------------------------------------- */
+section.panel, .card {
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 18px 20px; box-shadow: var(--shadow-sm);
+}
+section.panel h2, .card h2 {
+  margin: 0 0 14px; font-size: 14px; font-weight: 700; letter-spacing: -.01em;
+  display: flex; align-items: center; gap: 8px;
+}
+.eyebrow { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+
+/* --- Tables ------------------------------------------------------------------------- */
+/* `overflow-x` ne suffit PAS seul : dans une grille ou un flex, un enfant a `min-width: auto` et
+   s'elargit donc au contenu — le conteneur grandit avec la table au lieu de la faire defiler, et la
+   page part en debordement lateral (191 px mesures sur 375 px avant correction). Il faut autoriser
+   explicitement le retrecissement. */
+.table-wrap { overflow-x: auto; max-width: 100%; min-width: 0; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; }
+th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--line); }
+th { color: var(--muted); font-weight: 600; font-size: 11px; text-transform: uppercase; letter-spacing: .04em; }
+tbody tr:hover { background: var(--surface-2); }
+tr.selected { background: var(--blue-050); }
+td .mono, .mono { font-family: var(--mono); font-size: 12px; overflow-wrap: anywhere; }
+.code-block {
+  font-family: var(--mono); font-size: 12px; line-height: 1.55; color: var(--ink);
+  background: var(--surface-2); border: 1px solid var(--line); border-radius: 8px;
+  padding: 11px 13px; margin: 6px 0 0; overflow-x: auto; white-space: pre;
+}
+.num { text-align: right; font-variant-numeric: tabular-nums; }
+
+/* --- Badges de statut --------------------------------------------------------------- */
+.badge {
+  display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 700;
+  padding: 3px 9px; border-radius: 999px; text-transform: uppercase; letter-spacing: .03em;
+}
+.badge::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.badge.ok { color: var(--ok); background: var(--ok-bg); }
+.badge.suspended, .badge.danger { color: var(--danger); background: var(--danger-bg); }
+.badge.warn { color: var(--warn); background: var(--warn-bg); }
+.badge.neutral { color: var(--muted); background: var(--surface-2); }
+/* Run state = information, pas un statut sémantique → teinte bleue neutre. */
+.badge.state { color: var(--blue-700); background: var(--blue-100); }
+
+/* --- Boutons ------------------------------------------------------------------------ */
+button { font-family: inherit; }
+/* `inline-flex` + `gap` sur TOUS les boutons : une icone posee dans un bouton doit s'aligner sans
+   que chaque appelant ait a gerer son espacement. */
+.action {
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  background: var(--blue-600); color: #fff; border: 1px solid var(--blue-600);
+  padding: 9px 16px; border-radius: 9px; font-size: 13px; font-weight: 600; cursor: pointer;
+  transition: background .12s ease, border-color .12s ease;
+}
+.action:hover { background: var(--blue-700); border-color: var(--blue-700); }
+.action:disabled { opacity: .55; cursor: not-allowed; }
+.action.secondary { background: var(--surface); color: var(--blue-700); border-color: var(--line-strong); }
+.action.secondary:hover { background: var(--blue-050); }
+.ghost {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: none; border: 0; color: var(--blue-700); cursor: pointer; font-size: 13px;
+  padding: 6px 9px; border-radius: 7px; font-weight: 600;
+}
+.ghost:hover { background: var(--blue-050); }
+.ghost.danger { color: var(--danger); }
+.ghost.danger:hover { background: var(--danger-bg); }
+:focus-visible { outline: 2px solid var(--blue-500); outline-offset: 2px; border-radius: 4px; }
+
+/* --- Champs de formulaire ----------------------------------------------------------- */
+form.inline { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; margin-bottom: 16px; }
+/* `min-width: 180px` forcait un debordement horizontal des qu'il y avait deux ou trois champs sur
+   une ligne etroite. `flex-basis` donne la meme largeur CONFORTABLE sans jamais l'imposer. */
+/* Le libelle etait du gris clair 12 px : lisible en se penchant, pas en balayant un formulaire de
+   dix champs. Il porte maintenant la couleur du texte et une graisse — c'est lui qu'on cherche des
+   yeux, pas la valeur qu'on vient de saisir. */
+.field {
+  display: flex; flex-direction: column; gap: 6px; min-width: 0; flex: 1 1 180px;
+  font-size: 12.5px; font-weight: 600; color: var(--ink);
+}
+.field.grow { flex: 1; }
+.field > input, .field > select, .field > textarea { font-weight: 400; }
+input, textarea, select {
+  font-family: inherit; font-size: 13px; color: var(--ink); background: var(--surface);
+  border: 1px solid var(--line-strong); border-radius: 8px; padding: 9px 11px; width: 100%;
+  transition: border-color .12s ease, box-shadow .12s ease;
+}
+input::placeholder, textarea::placeholder { color: var(--muted); opacity: .65; }
+input:hover:not(:disabled), select:hover:not(:disabled), textarea:hover:not(:disabled) { border-color: var(--blue-500); }
+input:focus, textarea:focus, select:focus { border-color: var(--blue-500); outline: none; box-shadow: 0 0 0 3px var(--blue-100); }
+/* Un champ desactive doit se voir comme tel AVANT qu'on essaie de le remplir. */
+input:disabled, select:disabled, textarea:disabled {
+  background: var(--surface-2); color: var(--muted); cursor: not-allowed; border-color: var(--line);
+}
+input[type="checkbox"] { width: auto; accent-color: var(--blue-600); cursor: pointer; }
+textarea { min-height: 96px; font-family: var(--mono); font-size: 12px; resize: vertical; }
+
+/* --- Sections de formulaire ---------------------------------------------------------- */
+/* Un formulaire de connexion melait Dataverse et Azure DevOps en une seule coulee de champs,
+   separes par un simple intertitre : rien ne disait ou finissait l'un et ou commencait l'autre.
+   Le cadre porte cette frontiere, et l'icone donne un point de repere avant meme la lecture. */
+.form-section { border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; margin-top: 14px; background: var(--surface-2); }
+.form-section > h3 {
+  display: flex; align-items: center; gap: 8px; margin: 0 0 12px;
+  font-size: 12.5px; font-weight: 700; color: var(--ink); letter-spacing: -.005em;
+}
+.form-section > h3 .icon { color: var(--blue-600); }
+.form-section .inline { margin-bottom: 0; }
+.form-section .inline + .inline { margin-top: 10px; }
+/* Sur fond de section, un champ blanc ressort — c'est ce qui est saisissable. */
+.form-section input, .form-section select, .form-section textarea { background: var(--surface); }
+.form-note { font-size: 12px; color: var(--muted); margin: 10px 0 0; line-height: 1.5; }
+
+/* --- Fiches : paires cle / valeur ----------------------------------------------------- */
+/* C'etait un <table> : correct pour de la donnee tabulaire, trompeur pour une fiche d'identite —
+   et sur telephone les deux colonnes s'ecrasaient. Une liste de definitions se lit mieux et
+   s'empile proprement. */
+.facts { display: grid; gap: 1px; margin: 0; background: var(--line); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.facts > div { display: grid; grid-template-columns: minmax(140px, 220px) 1fr; gap: 14px; background: var(--surface); padding: 10px 14px; }
+.facts dt { font-size: 12px; color: var(--muted); font-weight: 600; }
+.facts dd { margin: 0; font-size: 13px; min-width: 0; overflow-wrap: anywhere; }
+@media (max-width: 560px) {
+  .facts > div { grid-template-columns: 1fr; gap: 3px; }
+}
+
+/* --- Feedback / vide ---------------------------------------------------------------- */
+.feedback { font-size: 13px; padding: 10px 12px; border-radius: 9px; margin-top: 12px; border: 1px solid; }
+.feedback.ok { color: var(--ok); background: var(--ok-bg); border-color: color-mix(in srgb, var(--ok) 30%, transparent); }
+.feedback.error { color: var(--danger); background: var(--danger-bg); border-color: color-mix(in srgb, var(--danger) 30%, transparent); }
+.feedback.warn { color: var(--warn); background: var(--warn-bg); border-color: color-mix(in srgb, var(--warn) 30%, transparent); }
+.empty { color: var(--muted); font-size: 13px; margin: 4px 0; }
+
+/* --- Tuiles KPI (monitoring) -------------------------------------------------------- */
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; }
+.kpi {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 11px;
+  padding: 14px 16px; box-shadow: var(--shadow-sm);
+  display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto auto;
+  column-gap: 11px; align-items: center;
+}
+/* La pastille d'icone porte la couleur du STATUT, pas une decoration : une tuile verte se lit sans
+   avoir lu le chiffre. C'est le seul endroit ou la couleur precede le texte, donc elle ne doit
+   jamais etre la seule information — le chiffre et le libelle disent la meme chose. */
+.kpi .k-icon {
+  grid-row: 1 / 3; width: 38px; height: 38px; border-radius: 10px;
+  display: grid; place-items: center; color: var(--blue-700); background: var(--blue-100);
+}
+.kpi.ok .k-icon { color: var(--ok); background: var(--ok-bg); }
+.kpi.warn .k-icon { color: var(--warn); background: var(--warn-bg); }
+.kpi.danger .k-icon { color: var(--danger); background: var(--danger-bg); }
+.kpi .k-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; font-weight: 600; }
+.kpi .k-value { font-size: 25px; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: -.02em; line-height: 1.15; }
+.kpi .k-sub { font-size: 12px; color: var(--muted); grid-column: 2; }
+
+/* --- Graphiques (SVG maison, cf. Chart.tsx) ------------------------------------------ */
+.chart { margin: 0; }
+.chart-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 8px; }
+.chart-scale { font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; }
+/* Hauteur fixe : c'est la LARGEUR qui s'adapte. Une hauteur proportionnelle donnerait un graphique
+   ecrase sur telephone et demesure sur grand ecran. */
+.chart-plot { width: 100%; height: 132px; display: block; overflow: visible; }
+.chart-grid { stroke: var(--line); stroke-width: 1; stroke-dasharray: 3 4; vector-effect: non-scaling-stroke; }
+.chart-area { fill: var(--blue-600); opacity: .13; }
+/* `non-scaling-stroke` : le viewBox est etire horizontalement, sans cela le trait s'epaissirait
+   avec la largeur de l'ecran. */
+.chart-line { fill: none; stroke: var(--blue-600); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+/* Points : traces de longueur nulle a bout rond (cf. Chart.tsx). Leur diametre EST l'epaisseur du
+   trait, en unites d'ecran — ils restent donc ronds quelle que soit la largeur. */
+.chart-dot { fill: none; stroke: var(--blue-600); stroke-width: 7; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.chart-x { display: flex; justify-content: space-between; margin-top: 7px; font-size: 11px; color: var(--muted); }
+.chart-x span { font-variant-numeric: tabular-nums; }
+
+.bars { display: grid; gap: 7px; }
+.bar-row { display: grid; grid-template-columns: minmax(0, 130px) 1fr auto; gap: 11px; align-items: center; font-size: 12.5px; }
+.bar-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--muted); }
+.bar-track { width: 100%; height: 9px; border-radius: 5px; overflow: hidden; background: var(--surface-2); display: block; }
+.bar-fill { fill: var(--blue-600); }
+.bar-value { font-variant-numeric: tabular-nums; font-weight: 700; display: flex; align-items: baseline; gap: 7px; }
+.bar-value small { font-weight: 500; color: var(--muted); font-size: 11px; }
+
+/* --- Assistant multi-étapes (stepper) ---------------------------------------------- */
+.stepper { display: flex; gap: 8px; margin-bottom: 18px; flex-wrap: wrap; }
+.step {
+  display: flex; align-items: center; gap: 9px; font-size: 12.5px; color: var(--muted);
+  padding: 7px 13px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface);
+}
+.step .n {
+  width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center;
+  font-size: 11px; font-weight: 700; background: var(--surface-2); color: var(--muted); border: 1px solid var(--line-strong);
+}
+.step.current { border-color: var(--blue-500); color: var(--blue-700); background: var(--blue-050); font-weight: 600; }
+.step.current .n { background: var(--blue-600); color: #fff; border-color: var(--blue-600); }
+.step.done { color: var(--ok); border-color: color-mix(in srgb, var(--ok) 35%, var(--line)); }
+.step.done .n { background: var(--ok); color: #fff; border-color: var(--ok); }
+/* Sur telephone, cinq etapes en toutes lettres tenaient sur trois lignes et repoussaient le
+   formulaire sous la ligne de flottaison. On ne garde que les pastilles — plus le libelle de
+   l'etape EN COURS, la seule dont le nom serve vraiment a quelque chose. */
+@media (max-width: 560px) {
+  .stepper { gap: 6px; }
+  .step { padding: 5px; border-radius: 999px; gap: 0; }
+  .step:not(.current) { font-size: 0; }
+  .step.current { padding: 5px 12px 5px 5px; gap: 8px; }
+}
+
+/* --- Indicateurs d'activité ---------------------------------------------------------- */
+/* La console ne montrait rien pendant qu'elle travaillait : un clic sans effet visible se lit
+   comme une panne, et l'utilisateur reclique. L'écriture (le geste qu'il vient de faire) pose un
+   voile qui bloque les clics ; la lecture se contente d'une pastille, car recharger un tableau ne
+   justifie pas de lui prendre l'écran. */
+.spinner {
+  width: 15px; height: 15px; flex: none; border-radius: 50%;
+  border: 2px solid currentColor; border-top-color: transparent;
+  animation: ff-spin .7s linear infinite;
+}
+@keyframes ff-spin { to { transform: rotate(360deg); } }
+
+.busy-veil {
+  position: fixed; inset: 0; z-index: 50; display: grid; place-items: center;
+  background: color-mix(in srgb, var(--bg) 55%, transparent);
+  backdrop-filter: blur(1.5px);
+}
+.busy-card {
+  display: flex; align-items: center; gap: 11px;
+  background: var(--surface); color: var(--ink); border: 1px solid var(--line);
+  border-radius: var(--radius); box-shadow: var(--shadow); padding: 15px 22px;
+  font-size: 13.5px; font-weight: 600;
+}
+
+/* Session expiree : meme voile que « traitement en cours », mais on peut lire et cliquer dedans.
+   Ces regles sont posees APRES `.busy-veil` a dessein — meme specificite, donc c'est l'ordre qui
+   tranche. Ecrites plus haut, le z-index 60 etait ecrase par le 50 de `.busy-veil` et l'indicateur
+   d'activite recouvrait la boite de reconnexion : les appels en vol finissent tous en 401 au moment
+   precis ou cette boite apparait, et leur pastille masquait le seul element encore actionnable. */
+.session-veil { z-index: 60; }
+.session-card { flex-direction: column; align-items: flex-start; gap: 8px; max-width: 380px; text-align: left; }
+.session-card p { margin: 0; font-size: 13px; color: var(--muted); }
+.session-card .action { text-decoration: none; }
+
+.busy-pill {
+  position: fixed; z-index: 50; right: 18px; bottom: 18px;
+  display: flex; align-items: center; gap: 9px;
+  background: var(--surface); color: var(--muted); border: 1px solid var(--line);
+  border-radius: 999px; box-shadow: var(--shadow); padding: 8px 15px; font-size: 12.5px;
+}
+
+/* Respect des préférences système : une animation infinie peut gêner. Le repère reste visible,
+   c'est sa rotation qui s'arrête. */
+@media (prefers-reduced-motion: reduce) {
+  .spinner { animation-duration: 2.4s; }
+  .busy-veil { backdrop-filter: none; }
+}
+
+/* Sélecteur de langue : même gabarit que le bouton de thème, pour que la barre haute reste alignée. */
+.lang-select {
+  border: 1px solid var(--line); background: var(--surface-2); color: var(--ink);
+  border-radius: 8px; height: 30px; padding: 0 6px; font-size: 12px; font-weight: 600;
+  width: auto; cursor: pointer;
+}

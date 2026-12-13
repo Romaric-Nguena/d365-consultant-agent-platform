@@ -1,0 +1,17 @@
+<Project>
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <EnableNETAnalyzers>true</EnableNETAnalyzers>
+    <AnalysisLevel>latest</AnalysisLevel>
+  </PropertyGroup>
+
+  <!-- Les suites de tests excluent par défaut ce qui exige un environnement externe réel :
+       cf. tests/default.runsettings pour le raisonnement et les commandes à la demande. -->
+  <PropertyGroup Condition="Exists('$(MSBuildThisFileDirectory)tests\default.runsettings') AND $(MSBuildProjectName.EndsWith('Tests'))">
+    <RunSettingsFilePath>$(MSBuildThisFileDirectory)tests\default.runsettings</RunSettingsFilePath>
+  </PropertyGroup>
+
+</Project>

@@ -1,0 +1,38 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <ItemGroup>
+    <ProjectReference Include="..\D365ConsultantAgent.Core\D365ConsultantAgent.Core.csproj" />
+    <ProjectReference Include="..\D365ConsultantAgent.ControlPlane\D365ConsultantAgent.ControlPlane.csproj" />
+    <ProjectReference Include="..\D365ConsultantAgent.Dataverse\D365ConsultantAgent.Dataverse.csproj" />
+    <ProjectReference Include="..\D365ConsultantAgent.Knowledge\D365ConsultantAgent.Knowledge.csproj" />
+    <ProjectReference Include="..\D365ConsultantAgent.Jobs\D365ConsultantAgent.Jobs.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.ApplicationInsights.AspNetCore" Version="2.22.0" />
+    <!-- Auth Entra du serveur MCP (I7) : retenu le 13/07/2026 (proposition #4), câblé par F-602. -->
+    <PackageReference Include="Microsoft.Identity.Web" Version="4.16.1" />
+    <PackageReference Include="ModelContextProtocol.AspNetCore" Version="2.2.0" />
+    <PackageReference Include="Serilog.AspNetCore" Version="8.0.3" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UserSecretsId>d365agent-public-d365agent.mcp</UserSecretsId>
+  </PropertyGroup>
+
+
+  <!-- #103 : sans horodatage, `get_server_info` rendait « 0.1.0 » quoi qu'on deploie, donc
+       personne ne pouvait verifier qu'un tool livre etait bien en ligne. L'attribut est calcule a
+       chaque compilation : c'est volontairement non deterministe, parce que c'est precisement ce
+       qu'on cherche a observer. -->
+  <ItemGroup>
+    <AssemblyAttribute Include="System.Reflection.AssemblyMetadataAttribute">
+      <_Parameter1>BuildTimestampUtc</_Parameter1>
+      <_Parameter2>$([System.DateTime]::UtcNow.ToString("yyyy-MM-ddTHH:mm:ssZ"))</_Parameter2>
+    </AssemblyAttribute>
+  </ItemGroup>
+
+</Project>

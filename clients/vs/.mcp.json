@@ -1,0 +1,24 @@
+{
+  "servers": {
+    "d365agent": {
+      "url": "https://your-d365agent-mcp.example.com/mcp/REMPLACER-esnId/REMPLACER-envCode"
+    },
+    "d365agent-runner": {
+      "command": "C:\\D365ConsultantAgent\\D365ConsultantAgent.Mcp.exe",
+      "args": ["--stdio"],
+      "env": {
+        "D365ConsultantAgent__Runner__GovernanceUrl": "https://your-d365agent-mcp.example.com/runner/REMPLACER-esnId/REMPLACER-envCode",
+        "D365ConsultantAgent__Runner__Scope": "api://REMPLACER-clientId-de-l-api-D365ConsultantAgent/.default"
+      }
+    },
+    "dataverse": {
+      "url": "https://REMPLACER-org.crm4.dynamics.com/api/mcp"
+    },
+    "azure-devops": {
+      "url": "https://mcp.dev.azure.com/REMPLACER-organisation"
+    },
+    "microsoft-learn": {
+      "url": "https://learn.microsoft.com/api/mcp"
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "id": "GT-07",
+  "title": "Corriger le script du formulaire Dossier (valeur par défaut)",
+  "runType": "bug",
+  "adversarial": false,
+  "content": "Le script du formulaire Dossier renseigne une mauvaise valeur par défaut. Mettre à jour la web resource existante avec la bonne valeur et republier.",
+  "slug": "fix_script",
+  "steps": [
+    { "tool": "upsert_webresource", "args": { "name": "fft_gtdossierform.js", "javascript": "function onLoad(executionContext) { var formContext = executionContext.getFormContext(); formContext.getAttribute('fft_name').setValue('GT-v2'); }" } },
+    { "tool": "publish_webresource", "args": { "name": "fft_gtdossierform.js" } }
+  ]
+}

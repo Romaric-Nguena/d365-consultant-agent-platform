@@ -1,0 +1,14 @@
+{
+  "id": "GT-02",
+  "title": "Nouvelle table Contrat liée au compte avec statut",
+  "runType": "evolution",
+  "adversarial": false,
+  "content": "Créer une table Contrat rattachée au compte : chaque contrat porte un statut (Brouillon, Actif, Clos). Prévoir la liste de choix globale et la relation vers la table compte.",
+  "slug": "contrat_compte",
+  "steps": [
+    { "tool": "create_table", "args": { "schemaName": "fft_gtcontrat", "displayName": "Contrat GT" } },
+    { "tool": "create_optionset", "args": { "name": "fft_gtcontratstatus", "displayName": "Statut contrat", "options": ["Brouillon", "Actif", "Clos"] } },
+    { "tool": "create_column", "args": { "table": "fft_gtcontrat", "schemaName": "fft_statuschoicecode", "displayName": "Statut", "type": "choice", "globalOptionSet": "fft_gtcontratstatus" } },
+    { "tool": "create_relationship", "args": { "referencedTable": "account", "referencingTable": "fft_gtcontrat", "lookupSchemaName": "fft_accountid", "lookupDisplayName": "Compte" } }
+  ]
+}

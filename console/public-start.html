@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>D365ConsultantAgent — Connexion</title>
+    <style>
+      body { margin:0; height:100vh; display:grid; place-items:center; background:#f5f6f8;
+             font-family:"Segoe UI",system-ui,sans-serif; color:#1f2733; }
+      .card { background:#fff; border:1px solid #d9dde3; border-radius:8px; padding:2rem 2.5rem; text-align:center; }
+      h1 { font-size:1.1rem; margin:0 0 .5rem; }
+      p { color:#6b7684; font-size:.9rem; margin:0 0 1.25rem; }
+      a { display:inline-block; background:#b0500f; color:#fff; text-decoration:none;
+          padding:.55rem 1.4rem; border-radius:4px; font-size:.9rem; }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <h1>D365ConsultantAgent — Console d'administration</h1>
+      <p>Accès réservé, authentification Microsoft Entra requise.</p>
+      <a href="/.auth/login/aad?post_login_redirect_uri=%2F">Se connecter</a>
+    </div>
+    <script>
+      // Enchaîne directement : cette page n'existe que pour amorcer la connexion.
+      location.replace("/.auth/login/aad?post_login_redirect_uri=%2F");
+    </script>
+  </body>
+</html>

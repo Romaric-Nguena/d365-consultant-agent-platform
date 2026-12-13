@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Filtre par défaut des suites de tests.
+
+  Deux catégories exigent un environnement externe réel et les secrets qui vont avec :
+  RequiresDataverse (un environnement Dataverse de dev) et RequiresAdo (une organisation
+  Azure DevOps, son dépôt et un ticket existant). Sans ces secrets, elles n'échouent pas
+  sur un défaut du produit : elles échouent parce qu'elles n'ont rien à interroger.
+
+  Les laisser dans le run par défaut rendait `dotnet test` rouge sur un poste propre, ce qui
+  revient à n'avoir aucun signal — un rouge permanent ne se distingue plus d'une régression.
+  Elles restent exécutables à la demande, en passant le filtre inverse en ligne de commande :
+  «·dotnet test·» suivi de l'option filter et de Category=RequiresDataverse (ou RequiresAdo).
+  L'option ne peut pas être écrite ici : son préfixe est interdit dans un commentaire XML.
+-->
+<RunSettings>
+  <RunConfiguration>
+    <TestCaseFilter>Category!=RequiresDataverse&amp;Category!=RequiresAdo</TestCaseFilter>
+  </RunConfiguration>
+</RunSettings>

@@ -1,0 +1,63 @@
+// {{DESCRIPTION}}
+// Register on the {{TABLE}} form: onLoad on OnLoad, onSave on OnSave.
+//
+// ONE handler is declared on the form — onLoad — and everything else is wired from inside it with
+// addOnChange. Never declare an onchange in the form designer: it binds the handler to that
+// column's control, so the form gains a dependency on the column, removing the field from the tab
+// drops the handler silently, and every new column to watch costs another form patch. The server
+// refuses it anyway.
+"undefined" === typeof {{NAMESPACE}} && ({{NAMESPACE}} = { __namespace: true });
+
+{{NAMESPACE}}.{{OBJECT}} = {
+
+    // Option set values and column names are declared here, never in the middle of the code.
+    // COLUMNS: {},
+
+    onLoad: function (executionContext) {
+        var formContext = executionContext.getFormContext();
+
+        // getFormType() === 1: create.
+        if (formContext.ui.getFormType() === 1) {
+            {{NAMESPACE}}.{{OBJECT}}.applyDefaults(formContext);
+        }
+
+        // Every subscription in one place: what the form watches is visible at a glance.
+        //
+        // TODO: subscribe to the columns this ticket needs, through the helper below. Use it rather
+        // than getAttribute(...).addOnChange(...) directly — a column that is not on THIS form
+        // returns null, and the raw call then throws on the spot, killing the whole onLoad. The
+        // same script usually serves several form variants, and they do not carry the same columns.
+        //
+        // {{NAMESPACE}}.{{OBJECT}}.watch(formContext, "<column>", {{NAMESPACE}}.{{OBJECT}}.onSomethingChanged);
+    },
+
+    onSave: function (executionContext) {
+        var formContext = executionContext.getFormContext();
+
+        if (!{{NAMESPACE}}.{{OBJECT}}.isValid(formContext)) {
+            // preventDefault must be called IMMEDIATELY, before any asynchronous call: otherwise
+            // the save has already gone by the time the promise resolves.
+            executionContext.getEventArgs().preventDefault();
+        }
+    },
+
+    /// Subscribes to a column only if this form carries it. Returns true when it did.
+    watch: function (formContext, columnName, handler) {
+        var attribute = formContext.getAttribute(columnName);
+        if (!attribute) {
+            return false;
+        }
+
+        attribute.addOnChange(handler);
+        return true;
+    },
+
+    applyDefaults: function (formContext) {
+        // TODO: values to set on create.
+    },
+
+    isValid: function (formContext) {
+        // TODO: blocking checks before save. Return false to prevent the record from being saved.
+        return true;
+    }
+};
