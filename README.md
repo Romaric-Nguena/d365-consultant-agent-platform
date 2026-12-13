@@ -4,7 +4,7 @@
 
 D365 Consultant Agent connects an MCP-compatible AI assistant to a structured engineering toolset for Microsoft Dataverse. It helps functional and technical consultants investigate change requests, prepare implementation plans, make targeted customizations, and assemble reviewable delivery evidence.
 
-The goal is to spend less time switching between tickets, metadata, source code, deployment tools, and delivery notes—and more time understanding the business requirement and reviewing the result.
+The goal is to spend less time switching between tickets, metadata, source code, deployment tools, and delivery notes and more time understanding the business requirement and reviewing the result.
 
 > **Project status: experimental, consultant-supervised software.** Use a disposable development environment. The current approval mechanism, environment restrictions, and delivery lifecycle have known limitations. Read [Known limitations](docs/KNOWN_LIMITATIONS.md) before connecting any environment. D365 Consultant Agent is not an autonomous production deployment system.
 
